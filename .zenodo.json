@@ -1,0 +1,89 @@
+{
+  "title": "The Chen-Lih-Wu conjecture for maximum degree five",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "publication_date": "2026-12-09",
+  "version": "1.0.0",
+  "publisher": "Zenodo",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": [],
+      "role": {
+        "id": "contactperson"
+      }
+    }
+  ],
+  "description": "Every connected finite simple graph of maximum degree at most five admits an equitable five-coloring except for the complete graph on six vertices and the complete bipartite graph with two parts of size five. For a nearly equitable coloring with two inaccessible classes, triangle reductions and a redistribution of vertices force the forbidden complete bipartite graph. With one inaccessible class, a Hall deficiency among endpoints of switchable paths supplies four witnesses into each prescribed accessible class. Rotating heavy vertices then contradicts the structure of a terminal class.",
+  "subjects": [
+    {
+      "subject": "Equitable coloring"
+    },
+    {
+      "subject": "Maximum degree"
+    },
+    {
+      "subject": "Chen-Lih-Wu conjecture"
+    },
+    {
+      "subject": "Graph recoloring"
+    },
+    {
+      "subject": "05C15"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    },
+    {
+      "id": "mit"
+    }
+  ]
+}

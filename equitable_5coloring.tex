@@ -1,0 +1,307 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=1.07in,right=1.07in,top=.91in,bottom=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[colorlinks=true,allcolors=blue!42!black]{hyperref}
+\hypersetup{pdftitle={The Chen-Lih-Wu conjecture for maximum degree five},pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Equitable graph coloring},pdfkeywords={equitable coloring, maximum degree, Chen-Lih-Wu conjecture, graph recoloring}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\BBc}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\pal}{\{1,2,3\}}
+\newcommand{\KKt}{\hyperlink{cite.12}{KK12}}
+\newcommand{\KKf}{\hyperlink{cite.15}{KK15}}
+\newcommand{\KKz}{\hyperlink{cite.10}{KK10}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\title{The Chen--Lih--Wu conjecture for maximum degree five}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.
+ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+\qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every connected graph of maximum degree at most five has a proper five-coloring with color classes differing in size by at most one, except for \(K_6\) and \(K_{5,5}\). This proves the degree-five case of the Chen--Lih--Wu conjecture. Starting with a nearly equitable coloring, we treat the two possibilities left by the reductions of Kierstead and Kostochka. With two inaccessible classes, deleting and restoring triangles permits a redistribution that forces a \(K_{5,5}\). With one inaccessible class, switching path components gives a Hall deficiency and four witnesses into each prescribed accessible class. Rotating vertices around a cycle of classes then contradicts the structure of a terminal class.
+\end{abstract}
+\begin{center}\small\textit{2020 Mathematics Subject Classification.} 05C15.\end{center}
+
+\section{The theorem and the reduction to two cases}
+A proper \(k\)-coloring partitions the vertices of a finite simple graph into \(k\) independent sets, with empty sets allowed. The coloring is \emph{equitable} if the class sizes differ by at most one. The Hajnal--Szemer\'edi theorem gives an equitable \(k\)-coloring whenever \(k>\Delta(G)\)~\cite{hs}. At equality, Chen, Lih and Wu~\cite{clw} conjectured that for \(k\ge3\) the only connected exceptions of maximum degree at most \(k\) are \(K_{k+1}\) and, for odd \(k\), \(K_{k,k}\).
+
+\begin{theorem}\label{main}
+Every connected graph \(G\) with \(\Delta(G)\le5\) admits an equitable five-coloring unless \(G\) is \(K_6\) or \(K_{5,5}\).
+\end{theorem}
+
+Chen, Lih and Wu proved the case \(k=3\). Kierstead and Kostochka proved the conjecture for \(k\le4\) and, for arbitrary \(k\), when \(|V(G)|\le4k\) (\cite[Theorem~37]{12} and \cite[Theorem~9]{15}). Cheng, Li, Sun and Wang~\cite{clsw} proved an Ore-type strengthening for each fixed \(c>0\), for sufficiently large \(n\) and \(k\ge cn\). Here the number of colors is fixed and the order is unrestricted.
+
+The two exceptions are sharp. A \(K_6\) needs six colors. In an equitable five-coloring of \(K_{5,5}\) each class would be a pair in one part, leaving each odd part to be partitioned into pairs. By Brooks' theorem~\cite{brooks}, a connected graph of maximum degree at most five other than \(K_6\) is five-colorable. A copy of \(K_{5,5}\) uses all the degrees of its vertices and is a component. We prove the equivalent assertion that every five-colorable graph of maximum degree at most five containing no \(K_{5,5}\) has an equitable five-coloring. For the reverse passage, equitable colorings of components can be combined by assigning the larger classes of each new component to the currently smallest classes first.
+
+\subsection{A nearly equitable coloring}
+Given a counterexample, adjoin a disjoint clique of order \(p\in\{0,1,2,3,4\}\) to make the order divisible by five, taking \(p=0\) to mean no change. This preserves the hypotheses. Restriction would subtract one vertex from each of \(p\) distinct equal classes. Choose a counterexample \(G\) of order \(5s\) with \(s\) minimum and then \(|E(G)|\) minimum. We have \(s\ge5\) by \KKf{} Theorem~9, including its equality case. By \KKt{} Theorem~37, five is the least possible parameter, as required in \KKt{}, Sections~2--3.
+
+Write \(N_U(x)=N(x)\cap U\), \(d_U(x)=|N_U(x)|\) and abbreviate insertion and deletion by \(U+x,U-x\).
+By \KKt{} Proposition~5, \(G\) is connected and every nontrivial cut with a shore of order divisible by five has at least five edges. Edge minimality gives an equitable coloring after deleting an edge. Applying the vertex-extension theorem of Kostochka and Nakprasit~\cite[Theorem~2]{kn} as in \KKt{} Proposition~15 gives a \emph{nearly equitable} coloring of \(G\) with one small class \(S\) of size \(s-1\), one large class \(L\) of size \(s+1\), and three full classes of size \(s\).
+
+Given such a coloring, put an arc \(X\to Y\) between distinct classes in \(\HH\) if some \(x\in X\) misses \(Y\), that is, \(N_Y(x)=\varnothing\). We call \(x\) a \emph{witness}. A class is \emph{accessible} if it reaches \(S\) in \(\HH\), including \(S\) itself. Write \(\AAc,\BBc\) for the families of accessible and inaccessible classes, \(A,B\) for their unions, and \(a,b\) for their numbers. Shifting witnesses along a simple \(L\)-to-\(S\) path would give an equitable coloring by moving each witness to the class it misses, starting at the last arc. Thus \(L\in\BBc\), \(|A|=as-1\) and \(|B|=bs+1\). Choose an \emph{optimal} coloring, one maximizing \(a\).
+
+A class \(Z\in\AAc\) is \emph{terminal} if all other accessible classes still reach \(S\) after deleting \(Z\) from \(\HH\). Leaves of an in-tree to \(S\) are terminal. A vertex is \emph{movable} if it misses another accessible class. If \(u\in Z\) is movable and \(Z\) is terminal, then \(G[(A\setminus Z)+u]\) has an equitable \((a-1)\)-coloring (\KKt{} Proposition~16, also \KKf{} Proposition~13). Move \(u\) to a class it misses and shift witnesses on a path to \(S\) avoiding \(Z\). Each vertex of \(B\) meets all accessible classes, so \(\Delta(G[B])\le b\) (\KKt{} Proposition~17).
+
+By \KKt{} Lemma~18, \(a\ge2\). For \(a=1\), splitting one unit from each \(y\in B\) equally among its \(S\)-neighbors gives average charge \((4s+1)/(s-1)>4\) on \(S\). Some \(x\in S\) is the unique \(S\)-neighbor of at least four vertices. Choose a nonadjacent pair \(y,y'\) among them by \KKt{} Proposition~8; then \KKt{} Theorem~37 supplies the equitable four-coloring of \(B-y\) in that proof.
+
+\paragraph{Movable vertices for arbitrary \(s\).}
+\KKf{} Proposition~16 gives at least \(|Z|-s+2\) movable vertices in \(Z\in\AAc\) under the paper's hypothesis \(s\le4\). To transfer the proof, set \(Z^-=S\) if \(Z=S\), and otherwise let \(Z^-=Z-u\), where \(u\) is the first witness on a path from \(Z\) to \(S\). The path shift balances \(A\setminus Z^-\) in \(a-1\) colors. If \(Z^-\) has no movable vertex, every vertex of \(J=G[B\cup Z^-]\) meets the other \(a-1\) accessible classes. We have
+\[
+\begin{aligned}
+ |Z^-|&=s-1,\qquad |J|=(b+1)s,\qquad \Delta(J),\chi(J)\le b+1.\\
+ b=1&\quad J\text{ has a balanced bipartition by orienting its path components.}\\
+ b=3&\quad J\text{ has an equitable four-coloring by \KKt{} Theorem~37.}\\
+ b=2&\quad b+1=3,\quad J\text{ fails only if }Q=K_{3,3}\subseteq J
+                \text{ and }J-Q\text{ is three-equitable.}\\
+    &\quad |Z^-\setminus Q|=s-4\ne s-2=|J-Q|/3 .
+\end{aligned}
+\]
+The odd-parameter obstruction in the fourth line is \KKt{} Corollary~25, with the brick characterization of \KKt{} Theorem~24 and the known three-color case. An \(r\)-\emph{equitable} graph is \(r\)-colorable with equal classes in every proper \(r\)-coloring. Since \(\Delta(G[B])\le2\), \(Q\) meets \(Z^-\). Independence puts the opposite side in \(B\), and the degree bound puts its entire first side in \(Z^-\). The last line contradicts three-equitability in the inherited coloring. Thus balancing \(J\) would complete \(G\), proving the bound.
+
+\subsection{The case of two accessible classes}
+\KKt{} Proposition~6 excludes \(K_6-e\) and \(K_{5,5}-e\), \KKt{} Proposition~8 excludes \(K_5-e\), and \KKt{} Propositions~9 and~12 exclude \(K_{4,4}\) and \(K_5-E(K_{1,2})\), respectively. By \KKt{} Proposition~13, \(G\) has no maximal independent set of size \(s\).
+
+\KKt{} Proposition~36 states that \(b\ge2\) implies \(a\ge3\). Its proof in Section~6 of that paper is for general \(r\). We record how the bad-vertex and charge estimates work at \(r=5\). If \(a=2\), write \(Z\) for the full accessible class. The graph \(H=G[B]\) has order \(3s+1\) and \(\Delta(H),\chi(H)\le3\). A vertex \(y\in H\) is \emph{bad} if \(H-y\) has no equitable three-coloring. By \KKt{} Corollary~25, \(H-y\) then contains a \(K_{3,3}\) whose removal leaves a three-equitable graph. By \KKt{} Theorem~29 at most four vertices are bad, and each vertex \emph{of \(H\)} has at most two bad neighbors.
+
+For \(z\in Z\), let \(S_z\) consist of its \emph{solo} neighbors in \(B\), the vertices with \(N_Z(y)=\{z\}\). The bound of two bad vertices in \(S_z\) is \KKt{} Proposition~33. Indeed, three bad solo neighbors lie outside the unique \(Q=K_{3,3}\) in \(H\), in the large class \(X\) of the inherited coloring of \(H-Q\) (\KKt{}, Section~5). By \KKt{} Proposition~31, \(z\) meets the small class, so \(d_B(z)\le4\). Some other color \(W_0\) of \(H-Q\) misses \(z\). After moving two of those bad vertices into \(Z\), exporting a movable vertex of \(Z\) to the small class, and putting \(z\) into \(W_0\), the three sizes on the remainder are \(s-3,s-1,s-2\), in the order \(X,W_0,\text{third color}\). Give one side of \(Q\) color \(X\) and split the other side into a singleton of color \(W_0\) and a pair of the third color. At most one edge runs from \(z\) to \(Q\), so the singleton can avoid its end. This gives three classes of size \(s\). \KKt{} Proposition~32 describes adjacency among good solo neighbors. \KKt{} Corollary~34 and Proposition~35 use the exclusions of \(K_5-e\) and \(K_5-E(K_{1,2})\), respectively.
+
+In the discharging of \KKt{} Proposition~36 one moves a witness \(u\) from \(Z\) to the small class and splits the charge of \(B\) between the full accessible classes before and after this move. If \(\beta\le4\) is the number of bad vertices and \(\varepsilon=\mathbf1_{\{\beta>0\}}\), the total sent is \(2|B|-2\varepsilon\), of which \(u\) receives at most five. Each special vertex then forwards half a unit to its unique accessible neighbor. In this charge rule a special vertex has four neighbors in \(B\), three solo, at least two of them good. The surplus over \(3|A-u|\) is at least \(3-2\varepsilon\ge1>0\). For a vertex \(w\ne u\) with final charge greater than three, the charge rules give
+\[
+  3<\operatorname{ch}(w)\le d_B(w)+\tfrac12d_A(w)
+                     \le 5-\tfrac12d_A(w).
+\]
+Thus \(d_A(w)<4\), so \(d_A(w)\le3\). In the first redistribution a vertex of \(A\setminus\{u\}\) without solo neighbors receives at most \(5/2<3\). A vertex above three at that stage is special and forwards half a unit. As in \KKt{} Proposition~36, \(w\) consequently has a special neighbor, and \KKt{} Proposition~35 gives \(d_A(w)\ge2\). Interchange the two colorings if necessary so that \(w\) is in the original small class. There are one, two or three special neighbors in \(Z\).
+
+With one special neighbor \(z\), the charge estimate and \KKt{} Proposition~32 make \(w\) and its three solo neighbors in the other coloring a clique. One of these, a good vertex \(y\), misses \(z\) by \KKt{} Proposition~12. Replace \(w\) by \(z,y\) and equitably color \(B-y\). The vertex \(w\) meets at most two vertices of \(B-y\) and so fits a class. Both \(z\) and a vertex of \(S_z\) witness access to the new small class \(Z-z\), contradicting optimality. With two special neighbors, the witness furnished in the original small class by \KKt{} Proposition~30 has at least \(b+2=5\) neighbors in \(B\). It is distinct from \(w\), which has at least two neighbors in \(A\), and misses the transferred \(w\) as required. With three special neighbors, \(S_{z_1}\) and \(S_{z_2}\) are disjoint by soloness in the same class. The latter is a triangle, so \(y\in S_{z_1}\) misses some \(y'\in S_{z_2}\), since \(K_4\not\subseteq G[B]\). This supplies the last witness in \KKt{} Proposition~36. We are left with
+\[
+                         (a,b)=(3,2)\quad\text{or}\quad(4,1).
+\]
+
+\clearpage
+\section{Two inaccessible classes}\label{two}
+Here \(A=V_1\cup V_2\cup V_3\), with \(V_1=S\). The bipartite graph \(G[B]\) has maximum degree at most two and order \(2s+1\). A bounded exchange in a single full class can run out of vertices to bring back. For example, take \(s=9\), put copies of the nine vertices of \(F=K_{4,5}-e\) in \(V_2,V_3\), and identify \(B\) with the 19 edges of \(F\). Join each edge-vertex to its ends in both copies and cyclically to one of the eight vertices of \(S\), leaving \(A\) and \(B\) separately independent. Removing at most three vertices of a copy frees at most two edge-vertices, since any \(1\le t\le3\) vertices of \(F\) span at most \(t-1\) edges. We will redistribute vertices across all three accessible classes.
+
+\subsection{Removing triangles and balancing paths}
+A bipartite graph of maximum degree two is a union of paths (including singletons) and even cycles. If its order is even, it can be balanced. Each even-order component is already balanced, and the even number of odd-order paths can be oriented half in favor of each side. We identify a vertex set with its induced graph when it occurs as the argument of a graph operation.
+
+Let \(C,P,D\) be disjoint, with \(C\cup P\) independent and \(D\) bipartite of maximum degree two. Here \(C\) is the current set at which we reduce, and \(P\) is a reserve of independent vertices. A vertex of \(D\) is \emph{solo} if it has just one neighbor in \(C\). Work in the graph on \(C\cup P\cup D\), including any edges added at earlier steps.
+
+\begin{lemma}[Triangle reduction and lifting]\label{triangle}
+Let \(z\in C\) satisfy \(d_D(z)\le3\). Let \(l,r\in D\) be adjacent solo neighbors of \(z\), each of total degree at most three. Delete the triangle \(zlr\). Each of its vertices has at most one exterior neighbor. If all three exist, call them \(z',l',r'\), respectively. Add \(l'r'\) when \(l',r'\in D\). Otherwise choose \(v\in\{l',r'\}\cap P\) and add \(vz'\). Keep an existing edge once. If any exterior neighbor is absent, add no edge.
+\begin{enumerate}
+\item \(D\) remains bipartite of maximum degree two. No surviving vertex gains total degree, and no surviving vertex of \(C\) gains a neighbor in \(D\).
+\item After any sequence of reductions, choose \(R\subseteq P\) and any set \(U_{\rm out}\) of vertices of \(C\) never deleted and never incident to a deleted triangle. Every proper coloring of the reduced graph using colors outside \(\pal\) on \((P\setminus R)\cup U_{\rm out}\) and colors in \(\pal\) on the remaining vertices of \(C\cup R\cup D\) extends in reverse order. It keeps every existing color and uses each of \(1,2,3\) once on every deleted triangle.
+\end{enumerate}
+\end{lemma}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=.86cm,y=.70cm,vertex/.style={circle,fill,inner sep=1.7pt},repl/.style={densely dashed,very thick,blue!50!black},font=\small]
+\foreach \offset in {0,6.4}{
+ \begin{scope}[xshift=\offset cm]
+ \coordinate (z) at (0,.8); \coordinate (a) at (-.8,-.3); \coordinate (b) at (.8,-.3);
+ \coordinate (t) at (0,1.9); \coordinate (u) at (-2,-.3); \coordinate (v) at (2,-.3);
+ \draw (t)--(z)--(a)--(b)--(z) (a)--(u) (b)--(v);
+ \node[vertex,label=right:{$z$}] at (z) {};
+ \node[vertex,label=above left:{$l$}] at (a) {}; \node[vertex,label=above right:{$r$}] at (b) {};
+ \node[vertex,label=above:{$z'$}] at (t) {};
+ \node[vertex,label=left:{$l'$}] at (u) {}; \node[vertex,label=right:{$r'$}] at (v) {};
+ \ifdim\offset pt<1pt
+   \draw[repl] (u) to[bend right=28] (v);
+   \node at (0,-1.75) {\(l',r'\in D\)};
+ \else
+   \draw[repl] (u) to[bend left=30] (t);
+   \node at (0,-1.75) {\(l'=v\in P,\ z'\in D\)};
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{When all exterior neighbors exist, the dashed edge survives deletion of \(z,l,r\). It prevents a common forbidden color on the triangle when the reduction is reversed.}\label{fig:triangle}
+\end{figure}
+\clearpage
+\begin{proof}
+Independence puts \(z'\) in \(D\), and soloness puts \(l',r'\) in \(P\cup D\). If \(l',r'\in D\), the path \(l'lrr'\) has length three, so its ends are distinct and opposite in the original bipartition. Test their connectivity in \(D-\{l,r\}\). If connected there, their original component was an even cycle. A four-cycle leaves the existing edge \(l'r'\), and a longer cycle shortens by two. If disconnected there, the new edge joins the two remaining path pieces at their endpoints, possibly singletons. Each end lost an edge. In the other case, \(v\in P\) lost an edge to \(l\) or \(r\), and \(z'\in D\) lost its edge to \(z\). This also works when both \(l',r'\) lie in \(P\), including \(l'=r'\). Neither rule adds an edge at a surviving vertex of \(C\) (Figure~\ref{fig:triangle}).
+
+At a reverse step, use the exterior neighbors at the time of that deletion, including any earlier replacement edges. Each triangle vertex forbids at most one color in \(\pal\). Thus each of the three lists has size at least two, and Hall's condition fails exactly when all three forbid the same color in \(\pal\). If all exterior neighbors exist, the retained or added edge forces two of their colors to differ. If one is absent or has an outside color, its list is the whole palette. We can therefore color the triangle with a permutation of \(\pal\), obtaining a proper coloring of the graph just before its deletion. The one-step argument works for any proper coloring of the remaining graph, so it applies at every reverse step.
+\end{proof}
+
+
+
+\begin{lemma}[Two solo neighbors]\label{solo}
+Suppose \(|D|\) is odd, \(d_D(z)\le3\), and every \(D\)-neighbor of \(z\in C\) has total degree at most three. If triangle reductions at \(z\) are exhausted and \(z\) has at least two solo neighbors, there are nonadjacent solo neighbors \(y_1,y_2\) for which \((D\setminus\{y_1,y_2\})+z\) has a balanced bipartition.
+\end{lemma}
+\begin{proof}
+The solo neighbors are independent. If there are exactly two, delete both. A third neighbor, if present, has at least two neighbors in \(C\) and hence at most one in \(D\). Inserting \(z\) gives an even-order bipartite graph of maximum degree two.
+
+If there are three, write \(T=N_D(z)\) and \(D_0=D\setminus T\). In a balanced bipartition of \(D_0\) it suffices to put the neighbors of some \(w\in T\) on one side. Then \(w\) goes on the other side and \(z\) on the first. A vertex \(w\) with at most one neighbor works. If its two neighbors lie in the same component, they have the same parity by bipartiteness of \(D\), so it also works.
+
+Otherwise each \(w\) joins endpoints of two distinct path components of \(D_0\). An even-order path can be flipped freely. The endpoints of an odd-order path lie on its larger side. If both paths have odd order and there are at least four odd-order paths, orient these two in favor of the same side and half of all odd-order paths in favor of each side. The sole obstruction for \(w\) is that its two paths are the only two odd-order paths. If all three \(w\)'s had this obstruction, either path would send three edges to \(T\). A path in \(D_0\), including a singleton, has capacity for at most two such edges in \(D\). This proves the lemma.
+\end{proof}
+
+\subsection{Phase 1. Five neighbors in the inaccessible classes}
+In this section call \(x\in A\) \emph{heavy} if \(d_B(x)=5\) in \(G\). Such a vertex has no neighbor in \(A\). Fix a terminal class \(Z\). It is full. Mark its set \(M\) of movable vertices, which has size at least two by the transfer of \KKf{} Proposition~16. Start Lemma~\ref{triangle} with \(C=Z,\ P=\varnothing,\ D=B\). Every \(y\in D\) meets the other two accessible classes. Its degree in \(C\cup D\) is therefore at most three. Every unmarked \(z\in C\) meets these same two classes and has \(d_D(z)\le3\). Reduce at unmarked vertices as long as possible. Each deletion preserves \(|D|=2|C|+1\) and the stated degree bounds.
+
+We look for three classes of size \(|C|\) in the reduced graph after exporting one marked vertex \(u\). Neighborhoods in these completions refer to the reduced graph. The equitable two-coloring of \((A\setminus Z)+u\) always refers to the original graph and is supplied by \KKt{} Proposition~16.
+\begin{enumerate}
+\item If \(y\in D\) misses \(C\), choose any \(u\in M\). If \(y\) is solo to \(u\in M\), choose that \(u\). Use \((C-u)+y\) as one class and balance \(D-y\).
+\item If an unmarked \(z\) has two or more solo neighbors, take \(y_1,y_2\) from Lemma~\ref{solo}. Choose \(u\in M\), use \((C\setminus\{z,u\})\cup\{y_1,y_2\}\) as one class and balance \((D\setminus\{y_1,y_2\})+z\).
+\end{enumerate}
+Both constructions are proper by soloness and independence. Give the outside pair of classes colors 4 and 5. The exported \(u\) was never deleted or incident to a deleted triangle, since \(C\) is independent and the two deleted \(D\)-vertices were solo to their own center. Lemma~\ref{triangle}(2) now restores the three local classes to size \(s\). Each completion contradicts the choice of \(G\).
+
+Every \(y\in D\) consequently sends a total of one unit to \(C\) by giving \(1/d_C(y)\) to each neighbor there. An unmarked vertex receives at most \(1+\tfrac12+\tfrac12=2\), since at most one of its neighbors is solo. A marked vertex has no solo neighbor and receives at most half its \emph{original} \(B\)-degree. Hence
+\begin{equation}\label{excess}
+  2|C|+1\le2|C\setminus M|+\tfrac12\sum_{x\in M}d_B(x),
+  \qquad \sum_{x\in M}(d_B(x)-4)_+\ge2 ,
+\end{equation}
+where \(t_+=\max(t,0)\). Each summand in the last sum is at most one. Thus \emph{each terminal class contains two distinct heavy vertices}.
+
+If just one full class pointed to \(V_1\), the other would reach it through that class and would itself be terminal. A heavy vertex of this terminal class would witness the missing direct arc to \(V_1\). Thus \(V_2,V_3\) both point to \(V_1\) and both are terminal. Move a heavy \(w\in V_2\) to \(V_1\). Now \(V_1+w\to V_2-w\) via \(w\), and \(V_3\to V_2-w\) via a heavy vertex of \(V_3\). These two arcs form a tree to the new small class. Optimality excludes a fourth accessible class, so \(A,B\) are unchanged and \(V_1+w\) is terminal. It too contains two heavy vertices, at least one of which belonged to \(V_1\).
+
+\subsection{Phase 2. Redistributing the heavy vertices}
+Return to the original coloring. Let \(W=\{x\in A:d_B(x)=5\}\), put \(C_i=V_i\setminus W\), and set \(p_i=s-|C_i|\) for \(1\le i\le3\). The set \(W\) has no neighbors in \(A\). Phase~1 gives
+\begin{equation}\label{vacancies}
+ p_1=1+|V_1\cap W|\ge2,\quad
+ p_i=|V_i\cap W|\ge2\ (i=2,3),\quad |W|=p_1+p_2+p_3-1 .
+\end{equation}
+Let \(I\) consist of the vertices of \(B\) missing at least one \(C_i\) in \(G\). Suppose \(y\in I\) misses \(C_i\). If \(y\) had \(p_i-1\) nonneighbors in \(W\), put them and \(y\) with \(C_i\), fill the other two cores to size \(s\) from the remaining \(W\), and balance \(B-y\). This would color \(G\) equitably. It follows that
+\begin{equation}\label{miss}
+             d_W(y)\ge |W|-(p_i-2)=1+\sum_{j\ne i}p_j\ge5 .
+\end{equation}
+For this \emph{one} missed core, degree saturation gives \(d_W(y)=d(y)=5\). All neighbors of \(y\) are therefore in \(W\), and \(y\) misses \emph{all three} cores. Applying \eqref{miss} for each \(i=1,2,3\) now gives \(\sum_{j\ne i}p_j\le4\) for every \(i\). Since every \(p_j\ge2\), all three equal two. Only now does \eqref{vacancies} give \(|W|=5\) and \(N_G(y)=W\). This conclusion holds whenever \(I\ne\varnothing\).
+
+Fix \(i\), set \(p=p_i\), and begin a new reduction with \(C=C_i,\ P=W,\ D=B\). Mark all \(x\in C_i\) with original \(d_B(x)=4\). All unmarked vertices have original \(d_B\le3\). A marked vertex has at most one neighbor in \(A\) and thus misses at least one of the other two cores. Each \(y\in B\setminus I\) meets both other cores and therefore has degree at most three in \(C\cup W\cup D\). Reduce at unmarked \(z\) until Lemma~\ref{triangle} no longer applies. Vertices of \(I\) have neighbors only in \(W\), so they cannot be deleted or be endpoints of added edges. After \(j\) reductions put \(q=s-j\), so \(|C|=q-p\) and \(|D|=2q+1\).
+
+In the next three completions \(N_W,d_C,d_W,d_D\) refer to the \emph{current reduced graph}, including its added edges. The bound \(d_C(y)+d_W(y)+d_D(y)\le3\) persists for \(y\in D\setminus I\) by Lemma~\ref{triangle}(1), even if \(d_W(y)\) has increased. Membership in \(I\), the marks and adjacency to the \emph{other original cores} are fixed in \(G\). Since \(|W|-p=\sum_{h\ne i}p_h-1\ge3\), we can choose \(p-1\) members of \(W\) avoiding four prescribed ones, or \(p\) avoiding three.
+\begin{enumerate}
+\item If \(y\in D\setminus I\) misses \(C\), choose \(R\subseteq W\setminus N_W(y)\) of size \(p-1\), since \(d_W(y)\le3\). Take \(C\cup R\cup\{y\}\) as a class and balance \(D-y\). Fill the other two cores with \(W\setminus R\).
+\item If \(y\in D\) is solo to a marked \(x\), then \(y\notin I\) and \(d_W(y)\le2\). Take \(R\subseteq W\setminus N_W(y)\) of size \(p\). Use \((C-x)\cup R\cup\{y\}\) and balance \(D-y\). Put \(x\) in another original core it misses, then fill that core and the third one from \(W\setminus R\). The one place filled by \(x\) accounts for the extra vertex of \(R\).
+\item If an unmarked \(z\) has at least two solo neighbors, take \(y_1,y_2\in D\setminus I\) from Lemma~\ref{solo}. Each has \(d_W\le2\). Choose \(R\) of size \(p-1\) avoiding both \(W\)-neighborhoods. Use \((C-z)\cup R\cup\{y_1,y_2\}\) and balance \((D\setminus\{y_1,y_2\})+z\). Fill the other two cores with \(W\setminus R\).
+\end{enumerate}
+In each case the indicated independent class and the two balanced classes have size \(q\). The remaining vertices form two classes of size \(s\) with colors 4 and 5. In the second completion \(x\) receives an outside color. Its mark protected it from deletion, and soloness and independence kept it off all edges to reduced triangles. In the third, \(z\) stays in the three-color palette. Lemma~\ref{triangle}(2), with \(U_{\rm out}=\{x\}\) in the second completion and \(U_{\rm out}=\varnothing\) otherwise, restores the three sizes to \(q+j=s\). The remaining edges to the other original cores are proper because their colors are outside the palette of every restored triangle.
+
+Thus every \(y\in D\setminus I\) meets \(C\). Send its unit charge equally to these neighbors. Each unmarked vertex has at most three neighbors in \(D\) and at most one solo neighbor, so receives at most two. Each marked vertex has at most four and none solo, so also receives at most two. Consequently
+\[
+       2q+1-|I|\le2|C|=2(q-p),\qquad |I|\ge 2p+1\ge5.
+\]
+In particular \(I\ne\varnothing\). Any five of its vertices have the same five neighbors \(W\) in the original graph by \eqref{miss} and the saturation argument. This is a \(K_{5,5}\), contradicting the hypothesis.
+
+\section{One inaccessible class}\label{one}
+Now \(B=L\), with \(|L|=s+1\), and the four accessible classes consist of \(S\) and three full classes. Every \(y\in L\) has one neighbor in each accessible class, with room for a second neighbor in at most one of them. In this section call \(x\in A\) \emph{heavy} if \(d_L(x)\ge3\), so \(d_A(x)\le2\).
+
+We recall the ordered bipartite graphs of \KKt{}, Section~4. With sides \((X,L)\), a component is \emph{very special} if every vertex on its \(L\)-side has degree two. The ordered graph is \emph{special} if each component is very special, an even-order path, or a singleton in \(X\). The \emph{2-core} of a component is its maximal subgraph of minimum degree at least two, obtained by repeatedly deleting vertices of degree at most one. In \KKt{}, Section~4, Propositions~19--22 precede the restriction to \(r\le4\). For each terminal \(X\), the ordered graph \(G[X\cup L]\) is special (\KKt{} Proposition~20), and some \(w\in X\) has \(d_K(w)\ge3\) in the 2-core \(K\) of a very special component (\KKt{} Proposition~21). Since \(d_S(y)\le2\) throughout \(L\), some \(u\in S\) has \(d_L(u)\ge3\) (\KKt{} Proposition~22).
+
+In a once-subdivided theta graph, put the old vertices in the terminal class and the subdivision vertices in \(L\). Deleting any old vertex leaves a connected component with two extra \(L\)-vertices. A switch cannot balance that pair. We use a second terminal class.
+
+In each recoloring below we exhibit a tree on four classes directed toward the current small class. If the large class reaches any vertex of that tree, shifting witnesses along a simple path from the large class to the small one gives an equitable coloring. Thus in our counterexample the tree is the accessible part, its nonroot leaves are terminal, and the recoloring is optimal.
+
+\begin{lemma}[Two leaves]\label{leaves}
+Some optimal coloring has a spanning in-tree on its accessible classes with at least two leaves.
+\end{lemma}
+\begin{proof}
+Take any spanning in-tree to \(S\). If it has just one leaf it is a path \(D_1\to D_2\to T\to S\). Move a witness \(t\in T\) of the last arc into \(S\). The three arcs
+\[
+ (S+t)\longrightarrow (T-t),\qquad D_2\longrightarrow (T-t),
+                 \qquad D_1\longrightarrow D_2
+\]
+form an in-tree to the new small class. The first witness is \(t\), the second still misses the smaller target, and the third arc is untouched. This gives \(a=4\) with leaves \(S+t,D_1\).
+\end{proof}
+
+\begin{lemma}[Endpoints in two terminal classes]\label{hall}
+If \(X_1,X_2\) are distinct leaves of the same accessible in-tree, at least four vertices of \(X_2\) have all five of their neighbors in \(X_1\cup L\).
+\end{lemma}
+\begin{proof}
+Let \(\QQ\) consist of the even-order path components of \(G[X_1\cup L]\). Write \(t_Q\in X_1,\ \ell_Q\in L\) for the ends of \(Q\in\QQ\). No \(u\in X_1\cap Q\) can be movable. Otherwise \KKt{} Proposition~16 equitably three-colors \((A\setminus X_1)+u\). In \(Q-u\) the prefix from \(\ell_Q\) to the vertex just before \(u\) is an odd-order path with both ends in \(L\). This component has one extra \(L\)-vertex. Switching it balances \(X_1-u\) and \(L\), even if \(u=t_Q\). This would complete the coloring of \(G\).
+
+Independently switch any subcollection of whole paths in \(\QQ\), giving classes \(X'_1,L'\) of sizes \(s,s+1\). The outgoing tree witness of \(X_1\) is off all these paths. No tree arc enters \(X_1\), and the arcs between the three other classes are untouched. Thus the old tree with \(X'_1\) in place of \(X_1\) still spans and points to \(S\). It gives \(a=4\) with \(X_2\) terminal, so \(G[X_2\cup L']\) is special by \KKt{} Proposition~20 for every choice of switches.
+
+Only a selected endpoint can have two neighbors in \(X_2\) on the \(L'\)-side. Indeed, an old \(L\)-vertex with two neighbors in \(X_1\) has exactly one in every other accessible class. This covers all \(L\)-vertices in very special components, as well as internal \(L\)-vertices of the paths. An internal \(X_1\)-vertex on a path has two neighbors in \(L\) and meets each of the other three accessible classes by immovability, using all five degrees. At each end \(t_Q,\ell_Q\) one degree is used inside the path and each of the other three accessible classes is met. Thus \(d_{X_2}\) at either end is one or two.
+
+Let \(\mathcal M\subseteq\QQ\) consist of the paths with two \(X_2\)-neighbors at \emph{both} ends. Associate to \(Q\in\mathcal M\) the set \(D_Q=N_{X_2}(t_Q)\cup N_{X_2}(\ell_Q)\). Suppose these sets had distinct representatives. For \(Q\in\mathcal M\), choose an endpoint adjacent to its representative for the \(L'\)-side. On every other path choose an endpoint with just one \(X_2\)-neighbor. Each \(L'\)-vertex of degree two into \(X_2\) now has its own representative in its component. Since \(|L'|>|X_2|\), some component contains more \(L'\)- than \(X_2\)-vertices. Specialness forces that component to be very special. All its \(L'\)-vertices would need distinct representatives in its smaller side, a contradiction.
+
+Hall's theorem therefore gives \(q\) paths whose sets have union \(U\) of size \(u<q\). Their \(2q\) distinct endpoints send \(4q\) edges into \(U\). Let \(h\) count the vertices receiving five. Each has its entire neighborhood among the endpoints, and the degree bound gives
+\begin{equation*}
+                      4q\le5h+4(u-h),\qquad h\ge4(q-u)\ge4 .\qedhere
+\end{equation*}
+\end{proof}
+
+\clearpage
+\begin{lemma}[Four witnesses per target]\label{star}
+There is an optimal coloring in which every full accessible class has at least four witnesses into each prescribed other accessible class.
+\end{lemma}
+\begin{proof}
+Choose two leaves \(X_1,X_2\) by Lemma~\ref{leaves}. The remaining full class \(T\) points directly to \(S\) in the tree. Apply Lemma~\ref{hall} in both orders to the same two leaves. Each now has four vertices missing \(S\), so \(X_1\to S,\ X_2\to S,\ T\to S\) form a star in the same coloring. Given a full class \(X\) and a target \(Y\ne X\), choose a full leaf \(H\) distinct from both. Lemma~\ref{hall} in the order \(H,X\) gives four vertices in \(X\) with neighborhood in \(H\cup L\), each missing \(Y\). The four witnesses may depend on the target.
+\end{proof}
+
+\begin{lemma}[Neighbors of heavy vertices]\label{heavy}
+In the coloring of Lemma~\ref{star}, if \(x\in X\in\AAc\) is heavy, every \(y\in N_L(x)\) has \(d_X(y)=2\). Heavy vertices in different accessible classes have disjoint \(L\)-neighborhoods.
+\end{lemma}
+\begin{proof}
+For a full \(X\), terminality and \KKt{} Proposition~20 put \(x\) in a very special component, since it has at least three neighbors there. Consider \(X=S\). Suppose \(x\in S\) is heavy and \(y\in N_L(x)\) has \(d_S(y)=1\). In any full class \(T\), at least four vertices miss \(S\), while \(y\) has at most two neighbors in \(T\). Choose \(t\in T\) missing both \(S\) and \(y\), and move it to \(S\). The other two full classes still point to \(T-t\) by their old witnesses into \(T\), and \(S+t\) points to \(T-t\) via \(t\). These three arcs give a star to the new small class. Hence \(a=4\) and \(S+t\) is terminal. By \KKt{} Proposition~20 its pair with \(L\) is special, yet the component of \(x\) contains both a vertex of degree at least three and the \(L\)-vertex \(y\) of degree one. This is impossible. Finally, each \(y\in L\) can have a second neighbor in only one accessible class.
+\end{proof}
+
+\subsection{Rotating along a cycle}
+Choose the coloring of Lemma~\ref{star}. In \(S\) choose a heavy vertex by \KKt{} Proposition~22. In each full class \(X\), choose \(v_X\) with \(d_K(v_X)\ge3\) in the 2-core \(K\) of a very special component of \(G[X\cup L]\), by \KKt{} Proposition~21. Denote the choice in \(S\) by \(v_S\) as well. Each chosen vertex has at most two neighbors in \(A\) and hence misses one of the three other accessible classes. Draw one such arc out of each class. The resulting directed graph has a cycle of length two, three or four (Figure~\ref{fig:star}).
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=.78cm,font=\small,cl/.style={draw,circle,inner sep=2pt,minimum size=6.6mm},wit/.style={->,thick},rot/.style={->,very thick,blue!52!black}]
+\begin{scope}
+ \node[cl] (s) at (0,.25) {\(S\)};
+ \node[cl] (a) at (-1.5,1.45) {\(X\)};
+ \node[cl] (b) at (0,1.85) {\(Y\)};
+ \node[cl] (c) at (1.5,1.45) {\(T\)};
+ \draw[wit] (a)--(s); \draw[wit] (b)--(s); \draw[wit] (c)--(s);
+ \node at (0,-.55) {Witnesses into the small class};
+\end{scope}
+\begin{scope}[xshift=6cm]
+ \node[cl] (s) at (-1.05,.2) {\(S\)};
+ \node[cl] (a) at (-1.05,1.75) {\(X\)};
+ \node[cl] (b) at (1.05,1.75) {\(Y\)};
+ \node[cl] (c) at (1.05,.2) {\(T\)};
+ \draw[rot] (s)--(a); \draw[rot] (a)--(b); \draw[rot] (b)--(c); \draw[rot] (c)--(s);
+ \node at (0,-.55) {A possible cycle of moves};
+\end{scope}
+\end{tikzpicture}
+\caption{The star records access to the small class. The cycle uses one chosen heavy vertex from each class on it. After the rotation, surviving witnesses give a star to the resulting small class.}\label{fig:star}
+\end{figure}
+
+Rotate the chosen vertices on this cycle, moving \(v_X\) to the successor of \(X\). Each incoming vertex misses its entire old target, and each class receives at most one vertex. The new coloring is proper and preserves every class size. Write \(S'\) for the resulting small class. In each old full class there were at least four witnesses into \(S\). At most one leaves, and the single possible newcomer to \(S\) has at most two neighbors in the old \(A\). Thus at least \(4-1-2=1\) old witness in each resulting full class still misses \(S'\). Their three arcs give a spanning star to \(S'\). We have \(a=4\), with every full class terminal after the rotation.
+
+
+
+\clearpage
+Choose a full class \(X\) on the cycle. Let \(w=v_X\) depart and let \(z\) enter. In the old 2-core \(K\) we have \(|N_K(w)|\ge3\). The incoming \(z\) misses \(X\) and has \(d_L(z)\ge3\), with \(L\) unchanged. The ordered graphs on \((X,L)\) and \(((X-w)+z,L)\) are both special by \KKt{} Proposition~20 and the two spanning stars. In this replacement \(z\) has all its neighbors on the \(L\)-side of the new pair. \KKt{} Proposition~19 says that preservation of specialness under such a replacement forces every old core neighbor of \(w\) to see \(z\). Thus \(N_K(w)\subseteq N_L(z)\), so \(w,z\) share at least three neighbors in \(L\). They were heavy in different classes of the old coloring, contrary to Lemma~\ref{heavy}. This excludes \((4,1)\) and completes the proof of Theorem~\ref{main}.\hfill\(\square\)
+
+\paragraph{Where degree five enters.}
+For \((a,b)=(k-2,2)\), the two units in \eqref{excess} can already come from one vertex with six \(B\)-neighbors at \(k=6\). Two vertices with five such neighbors could each have a neighbor in \(A\). The count then loses either the two vacancies or the freedom to redistribute their occupants. For \((k-1,1)\), a Hall deficiency still gives \(4q\) endpoint edges on fewer than \(q\) vertices. At degree six, take five paths and four vertices on the target side. Join the two ends of each path to complementary pairs of the four vertices. Each of these four has five endpoint neighbors and can also meet one prescribed accessible class. The deficiency alone thus gives no witness into that single class. More generally the count gives at least four missed-class incidences across any \(k-4\) accessible targets outside the two leaves, since a vertex incident with \(d\) selected edges can meet at most \(k-d\) of those targets. Summing \(d-4\) over \(U\) gives \(4(q-u)\ge4\). Only at five does this certify four witnesses for one prescribed target.
+
+\section*{Finite verification}
+The proof above is analytic for every \(s\). The accompanying Python verifier checks the local assertions and constructs colorings on explicit examples. For Lemma~\ref{triangle} it tries all \(4^3=64\) forbidden-color triples, with the fourth value denoting no forbidden palette color. Exactly the three constant palette triples prevent a permutation, and the replacement edge excludes each. For Lemma~\ref{solo} it enumerates multisets of paths and even cycles at odd orders \(3\) through \(13\), tests every independent marked triple in all 328 graphs (45,936 triples), and checks the two-solo case with each eligible third neighbor. It tests the tree transformation of Lemma~\ref{leaves} on all \(2^{12}=4{,}096\) labeled loopless digraphs with a fixed root, of which \(2{,}432\) have a path to the root from every vertex.
+
+The verifier enumerates proper colorings of the basic graphs \(F_1=C_5[K_2]\) and \(F_5,\ldots,F_{10}\) of \KKz{} and checks every position of a possible neighbor of \(z\) in the \(K_{3,3}\) of \KKt{} Proposition~33. It also constructs equitable colorings for the order-45 incidence example, for a sequence of nested reserve-edge reductions at \(s=11\), and for planted subdivided \(K_4\) and theta components at \(s=23,24\). The latter examples test Hall witnesses, disjoint neighborhoods and survival of the star under rotation. In each single-terminal example, deleting any initially movable vertex of that leaf leaves a pair that cannot be balanced. After a root shift, the subdivided \(K_4\) example uses six whole-path switches. For the Hall count, each family uses both cyclic choices of helper leaf. The Hall certificates cover all nine ordered source--target pairs, with four saturated vertices for each. All 40 tested rotations retain a spanning star and lose specialness at a rotated full class. Each then yields an equitable coloring, as checked edge by edge.
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, formulated the recoloring questions, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begin{thebibliography}{CLSW}
+\bibitem[B]{brooks} R.~L. Brooks, \doi{10.1017/S030500410002168X}{On colouring the nodes of a network}, Proc. Cambridge Philos. Soc. \textbf{37} (1941), no.~2, 194--197.
+\bibitem[CLW]{clw} B.-L. Chen, K.-W. Lih and P.-L. Wu, \doi{10.1006/eujc.1994.1047}{Equitable coloring and the maximum degree}, European J. Combin. \textbf{15} (1994), no.~5, 443--447.
+\bibitem[CLSW]{clsw} Y. Cheng, Z. Li, W. Sun and G. Wang, \href{https://arxiv.org/abs/2511.03957}{A step toward Chen--Lih--Wu conjecture}, arXiv:2511.03957 (2025).
+\bibitem[HS]{hs} A. Hajnal and E. Szemer\'edi, Proof of a conjecture of P. Erd\H{o}s, in \emph{Combinatorial Theory and Its Applications, II}, Colloq. Math. Soc. J\'anos Bolyai \textbf{4}, North-Holland, Amsterdam, 1970, 601--623.
+\bibitem[KK10]{10} H.~A. Kierstead and A.~V. Kostochka, \doi{10.1007/s00493-010-2420-7}{Equitable versus nearly equitable coloring and the Chen--Lih--Wu conjecture}, Combinatorica \textbf{30} (2010), no.~2, 201--216.
+\bibitem[KK12]{12} H.~A. Kierstead and A.~V. Kostochka, \doi{10.1002/jgt.20630}{Every 4-colorable graph with maximum degree 4 has an equitable 4-coloring}, J. Graph Theory \textbf{71} (2012), no.~1, 31--48.
+\bibitem[KK15]{15} H.~A. Kierstead and A.~V. Kostochka, \doi{10.1007/s00493-014-3059-6}{A refinement of a result of Corr\'adi and Hajnal}, Combinatorica \textbf{35} (2015), no.~4, 497--512.
+\bibitem[KN]{kn} A.~V. Kostochka and K. Nakprasit, \doi{10.1016/j.tcs.2005.09.031}{On equitable \(\Delta\)-coloring of graphs with low average degree}, Theoret. Comput. Sci. \textbf{349} (2005), no.~1, 82--91.
+\end{thebibliography}
+\end{document}
